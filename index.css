@@ -1,0 +1,85 @@
+@import "tailwindcss";
+@import "swiper/css";
+@import "swiper/css/autoplay";
+@import "swiper/css/free-mode";
+
+@theme {
+  --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  body {
+    @apply bg-black text-white;
+    font-family: var(--font-sans);
+  }
+}
+
+@layer components {
+  .korah-gradient {
+    background: linear-gradient(135deg, #FF5A1F 0%, #FF7A45 100%);
+  }
+  
+  .korah-text-orange {
+    color: #FF5A1F;
+  }
+
+  .card-dark {
+    background: #0A0A0A;
+    border: 1px solid #1A1A1A;
+  }
+
+  .btn-hover {
+    @apply transition-all duration-200;
+  }
+
+  .btn-hover:hover {
+    filter: brightness(1.1);
+    transform: translateY(-2px);
+  }
+}
+
+@layer utilities {
+  /* Animações de Flutuação */
+  @keyframes float {
+    0% { transform: translateY(0px) translateX(0px); }
+    50% { transform: translateY(-20px) translateX(5px); }
+    100% { transform: translateY(0px) translateX(0px); }
+  }
+  
+  @keyframes float-slow {
+    0% { transform: translateY(0px) translateX(0px); }
+    50% { transform: translateY(15px) translateX(-5px); }
+    100% { transform: translateY(0px) translateX(0px); }
+  }
+
+  .animate-float {
+    animation: float 6s infinite ease-in-out;
+  }
+
+  .animate-float-slow {
+    animation: float-slow 8s infinite ease-in-out;
+  }
+
+  /* Efeito de Brilho Pulsante */
+  @keyframes glowPulse {
+    0% { box-shadow: 0 0 5px rgba(255, 90, 31, 0.2), inset 0 0 5px rgba(255, 90, 31, 0.1); border-color: rgba(255, 90, 31, 0.3); }
+    50% { box-shadow: 0 0 20px rgba(255, 90, 31, 0.6), inset 0 0 10px rgba(255, 90, 31, 0.2); border-color: rgba(255, 90, 31, 0.6); }
+    100% { box-shadow: 0 0 5px rgba(255, 90, 31, 0.2), inset 0 0 5px rgba(255, 90, 31, 0.1); border-color: rgba(255, 90, 31, 0.3); }
+  }
+
+  .animate-glow {
+    animation: glowPulse 3s infinite ease-in-out;
+  }
+
+  /* Classes para Scroll Reveal */
+  .reveal-hidden {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .reveal-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
